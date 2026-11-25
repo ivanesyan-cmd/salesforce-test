@@ -1,0 +1,88 @@
+<template>
+    <lightning-card title={cardTitle}>
+        <template lwc:if={isAdmin}>
+            <div class="slds-p-around_medium">
+                <template lwc:if={errorMessage}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                        {errorMessage}
+                    </div>
+                </template>
+                <template lwc:if={infoMessage}>
+                    <div class="slds-notify slds-notify_alert slds-alert_info slds-m-bottom_small" role="alert">
+                        {infoMessage}
+                    </div>
+                </template>
+
+                <template lwc:if={isEditMode}>
+                    <p class="slds-m-bottom_small slds-text-body_small">
+                        Enter Client Secret again. Secrets are never displayed.
+                    </p>
+                </template>
+
+                <lightning-input
+                    data-field="name"
+                    label="Name"
+                    disabled={disableActions}
+                    class="slds-m-bottom_small"
+                    required
+                ></lightning-input>
+
+                <lightning-input
+                    data-field="myDomainUrl"
+                    label="My Domain URL"
+                    type="url"
+                    disabled={disableActions}
+                    class="slds-m-bottom_small"
+                    required
+                    placeholder="https://your-domain.my.salesforce.com"
+                ></lightning-input>
+
+                <lightning-input
+                    data-field="clientId"
+                    label="Client Id"
+                    disabled={disableActions}
+                    class="slds-m-bottom_small"
+                    required
+                ></lightning-input>
+
+                <lightning-input
+                    data-field="clientSecret"
+                    label="Client Secret"
+                    type="password"
+                    disabled={disableActions}
+                    class="slds-m-bottom_small"
+                    required
+                ></lightning-input>
+
+                <lightning-record-picker
+                    label="Responsible User"
+                    placeholder="Search users..."
+                    object-api-name="User"
+                    onchange={handleUserChange}
+                    class="slds-m-bottom_medium"
+                ></lightning-record-picker>
+
+                <div class="slds-m-top_medium">
+                    <lightning-button
+                        label="Test connection"
+                        onclick={handleTest}
+                        disabled={disableActions}
+                        class="slds-m-right_small"
+                    ></lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label={saveLabel}
+                        onclick={handleSave}
+                        disabled={disableActions}
+                    ></lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <div class="slds-p-around_medium">
+                You do not have permission to manage organizations.
+            </div>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,7 @@
+<aura:component
+    implements="lightning:actionOverride,force:hasSObjectName,flexipage:availableForAllPageTypes"
+    access="global"
+>
+    <!-- LWC cannot be assigned to a standard button override directly -->
+    <c:organizationConnectionForm />
+</aura:component>
