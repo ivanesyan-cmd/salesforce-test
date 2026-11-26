@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExternalClientApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <contactEmail>ivanesyan@flosum.com</contactEmail>
+    <distributionState>Local</distributionState>
+    <isProtected>false</isProtected>
+    <label>Flosum DevOps</label>
+    <orgScopedExternalApp>00Ddi00000Hi3hK:Flosum_DevOps</orgScopedExternalApp>
+</ExternalClientApplication>
