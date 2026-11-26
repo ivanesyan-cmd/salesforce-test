@@ -42,6 +42,10 @@ $RECYCLE.BIN/
 # Local environment variables
 .env
 
+# SoapUI / downloaded WSDL (often contain session tokens — never commit)
+*soapui-project.xml
+metadata.xml
+
 # Python Salesforce Functions
 **/__pycache__/
 **/.venv/

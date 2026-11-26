@@ -1,0 +1,54 @@
+<template>
+    <lightning-card title="Tracked types">
+        <div class="slds-p-around_medium">
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <div class="slds-m-bottom_small">
+                <lightning-button
+                    label="Refresh type list"
+                    onclick={handleRefresh}
+                    disabled={disableActions}
+                    class="slds-m-right_small"
+                ></lightning-button>
+                <template lwc:if={isAdmin}>
+                    <lightning-button
+                        variant="brand"
+                        label="Save"
+                        onclick={handleSave}
+                        disabled={disableActions}
+                    ></lightning-button>
+                </template>
+            </div>
+
+            <template lwc:if={hasTypes}>
+                <lightning-dual-listbox
+                    name="trackedTypes"
+                    label="Select types to track"
+                    source-label="Not tracked"
+                    selected-label="Tracked"
+                    options={options}
+                    value={selectedIds}
+                    onchange={handleListChange}
+                    disabled={dualListboxDisabled}
+                    min="0"
+                ></lightning-dual-listbox>
+            </template>
+
+            <template lwc:else>
+                <p class="slds-text-body_regular">
+                    No metadata types loaded yet. Press
+                    <strong>Refresh type list</strong>
+                    to load types from the connected org.
+                </p>
+            </template>
+
+            <template lwc:if={isBusy}>
+                <div class="slds-m-top_small slds-text-color_weak">Working…</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

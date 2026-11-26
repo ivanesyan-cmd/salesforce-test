@@ -13,6 +13,7 @@
     <label>Metadata Monitor</label>
     <navType>Standard</navType>
     <tabs>Organization__c</tabs>
+    <tabs>Metadata_Type__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>Metadata_Monitor_UtilityBar</utilityBar>
 </CustomApplication>
